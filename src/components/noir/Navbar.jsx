@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from 'react';
 
 const TABS = [
-  { label: 'DOSSIER', href: '#dossier' },
-  { label: 'EVIDENCE', href: '#evidence' },
-  { label: 'CASE LOG', href: '#experience' },
-  { label: 'PURSUIT', mobileLabel: 'SCHEMATIC', href: '#schematic' },
-  { label: 'WIRETAP', href: '#wiretap' },
+  { label: 'DOSSIER', hint: 'about', href: '#about' },
+  { label: 'EVIDENCE', hint: 'projects', href: '#evidence' },
+  { label: 'CASE LOG', hint: 'experience', href: '#experience' },
+  { label: 'PURSUIT', mobileLabel: 'SCHEMATIC', hint: 'skills', href: '#schematic' },
+  { label: 'WIRETAP', hint: 'contact', href: '#wiretap' },
 ];
 
 export default function Navbar() {
@@ -41,7 +41,7 @@ export default function Navbar() {
             <a
               key={tab.href}
               href={tab.href}
-              className="relative font-body font-semibold text-xs tracking-wider text-vellum px-4 pt-2 pb-1 border-2 border-b-0 border-vellum/30 hover:border-cyan-signal hover:text-cyan-signal transition-all duration-200"
+              className="group relative flex flex-col items-center font-body font-semibold text-xs tracking-wider text-vellum px-4 pt-1.5 pb-1 border-2 border-b-0 border-vellum/30 hover:border-cyan-signal hover:text-cyan-signal transition-all duration-200"
               style={{
                 marginLeft: i === 0 ? 0 : '-1px',
                 borderTopLeftRadius: '4px',
@@ -50,6 +50,9 @@ export default function Navbar() {
               }}
             >
               {tab.label}
+              <span className="font-scribble text-[0.7rem] leading-none tracking-normal normal-case text-vellum/60 group-hover:text-cyan-signal -rotate-2">
+                {tab.hint}
+              </span>
             </a>
           ))}
         </nav>
@@ -72,6 +75,7 @@ export default function Navbar() {
               className="font-body font-semibold text-sm tracking-wider text-vellum px-3 py-2 border-l-2 border-crimson hover:border-cyan-signal hover:text-cyan-signal"
             >
               {tab.mobileLabel ?? tab.label}
+              <span className="ml-2 font-scribble text-xs tracking-normal text-crimson">{tab.hint}</span>
             </a>
           ))}
         </nav>

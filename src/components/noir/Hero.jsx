@@ -139,7 +139,11 @@ export default function Hero() {
           SOFTWARE • EMBEDDED • PRODUCT
         </p>
         {/* Light & desk — lamp cone sways over the desk, revealing the color desk only where it lands */}
-        <div className="relative mx-auto my-4 md:my-6 w-72 sm:w-96 md:w-[28rem] pointer-events-none">
+        {/* width follows viewport height so hero + CTAs fit one screen: ~30rem of text/lamp/buttons, desk is 800/1307 tall */}
+        <div
+          className="relative mx-auto my-4 md:my-6 pointer-events-none"
+          style={{ width: 'min(88vw, clamp(15rem, (100svh - 30rem) * 1.63, 44rem))' }}
+        >
           <div className="w-0.5 h-6 bg-vellum/70 mx-auto" />
           <div
             className="relative z-10 w-9 h-4 mx-auto shadow-md"
@@ -191,14 +195,18 @@ export default function Hero() {
             download
             className="group relative inline-flex items-center gap-2 bg-cyan-signal text-ink font-body font-extrabold text-sm tracking-wider px-6 py-3 clip-corner hover:bg-vellum transition-colors"
           >
-            OPEN CASE FILE
+            <span className="flex flex-col items-start leading-tight">
+              OPEN CASE FILE
+              <span className="text-[0.65rem] tracking-widest opacity-70">RÉSUMÉ · PDF</span>
+            </span>
             <ChevronDown className="w-4 h-4 group-hover:translate-y-1 transition-transform" />
           </a>
           <a
             href="#wiretap"
-            className="font-body font-extrabold text-vellum text-sm tracking-wider px-6 py-3 border-2 border-crimson hover:bg-crimson hover:text-vellum transition-colors clip-corner"
+            className="flex flex-col items-start leading-tight font-body font-extrabold text-vellum text-sm tracking-wider px-6 py-3 border-2 border-crimson hover:bg-crimson hover:text-vellum transition-colors clip-corner"
           >
             TRANSMIT INTEL
+            <span className="text-[0.65rem] tracking-widest opacity-70">CONTACT ME</span>
           </a>
         </div>
 
