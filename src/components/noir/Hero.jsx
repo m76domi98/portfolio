@@ -163,7 +163,8 @@ export default function Hero() {
           <div
             className="absolute inset-x-0 top-9 -bottom-3 lamp-sway"
             style={{
-              clipPath: 'polygon(47% 0%, 53% 0%, 88% 100%, 5% 100%)',
+              // apex in rem, not %: must stay narrower than the fixed-size shade (w-9) at every desk width
+              clipPath: 'polygon(calc(50% - 0.875rem) 0%, calc(50% + 0.875rem) 0%, 88% 100%, 5% 100%)',
               transformOrigin: '50% 0%',
             }}
           >
